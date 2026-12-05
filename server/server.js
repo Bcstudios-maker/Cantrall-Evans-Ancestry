@@ -319,7 +319,8 @@ app.get("/api/getAncestorDocuments/:ancestor_id", async (req, res) => {
     const { ancestor_id } = req.params;
     try {
         const result = await pool.query(`SELECT * from ancestor_info WHERE ancestor_id = $1`, [ancestor_id]);
-        res.json(result.rows);
+        console.log(result.rows);
+        res.status(200).json(result.rows);
     } catch (err) {
         console.log(err);
         res.status(500).json({ body: err.message });
@@ -331,7 +332,7 @@ app.post('/api/editDocument', async (req, res) => {
 
     try {
         const response = await pool.query('UPDATE ancestor_info SET filename = $1, filepath = $2, ancestor_id = $3 WHERE info_id = $4', [filename, filepath, ancestor_id, info_id]);
-        res.status(201).json({ message: 'Document edited' });
+        res.status(200).json({ message: 'Document edited' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -340,7 +341,7 @@ app.post('/api/editDocument', async (req, res) => {
 app.get("/api/getDocuments", async (req, res) => {
     try {
         const result = await pool.query(`SELECT * FROM ancestor_info`);
-        res.json(result.rows);
+        res.status(200).json(result.rows);
     } catch (err) {
         console.log(err);
         res.status(500).json({ body: err.message });
@@ -353,7 +354,7 @@ app.post('/api/addDocument', async (req, res) => {
 
     try {
         const response = await pool.query('INSERT INTO ancestor_info (filepath, filename, ancestor_id, date_added) VALUES ($1, $2, $3, NOW())', [filepath, filename, ancestor_id]);
-        res.status(201).json({ message: 'Document Added' });
+        res.status(200).json({ message: 'Document Added' });
     } catch (err) {
         console.log(err.message);
         res.status(500).json({ error: err.message });
@@ -365,7 +366,7 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
 
     try {
         const response = await pool.query('DELETE FROM ancestor_info WHERE info_id = $1', [info_id]);
-        res.status(201).json({ message: 'Document Deleted' });
+        res.status(200).json({ message: 'Document Deleted' });
     } catch (err) {
         console.log(err.message);
         res.status(500).json({ error: err.message });
@@ -373,4 +374,4 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
 });
 
 
-app.listen(4000, () => console.log("server on localhost:4000"));
+module.exports = app;
