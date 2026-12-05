@@ -12,6 +12,7 @@ import EditInfo from '../Components/Popups/EditInfo';
 import LocalAncestorCard from '../Components/LocalAncestorCard';
 import { BuildLocalAncestors } from '../utils/BuildLocalAncestors';
 import EditBiography from '../Components/Popups/EditBiography';
+import { GetAncestorImageLink } from '../utils/GetAncestorImageLink';
 
 function Ancestor() {
 
@@ -36,7 +37,7 @@ function Ancestor() {
     const handleShowEditBio = () => setShowEditBio(true);
     const handleHide = () => { setShow(false); setShowEditBio(false); }
 
-    const ancestorImageLink = imageLinkHelper(data.ancestor_image, data.gender);
+    const ancestorImageLink = GetAncestorImageLink(data.ancestor_image, data.gender);
 
 
 
@@ -135,24 +136,24 @@ function Ancestor() {
     if (!data) { return (<><NavBar /><p>Ancestor not Found</p></>); }
 
     return (
-        <div style={{backgroundColor: 'rgba(250, 219, 181, 0.8)'}}>
+        <div style={{ backgroundColor: 'rgba(250, 219, 181, 0.8)' }}>
             <NavBar />
             <AddDocument show={show} handleHide={handleHide} />
             <EditBiography show={showEditBio} ancestor={data} handleHide={handleHide} bio={bio} />
             <div className='ancestor-body-container'>
+                <div className="ancestor-info-container">
+                    <div className='ancestor-image' style={{ backgroundImage: `url(${ancestorImageLink})`, width: '3.906vw', height: '5.208vw', backgroundSize: 'cover', alignSelf: 'center', marginLeft: '10px', borderRadius: '5px' }} />
+                    <div className='ancestor-info'>
+                        <h1 className='ancestor-name'>{data.first_name} {data.last_name}</h1>
+                        <h2 className='ancestor-dates'>Born: {birthDate}</h2>
+                        <h2 className='ancestor-dates'>Died: {data.date_of_death ? (deathDate) : 'Unknown'}</h2>
+                    </div>
+                </div>
+                <h2 className='local-ancestor-header'></h2>
                 <div className='local-ancestor-relationships'>
                     <div className='ancestor-relationship' id='children'>CHILDREN<div className='ancestor-relationship-seperator' />{localAncestors.children?.map((child) => (<LocalAncestorCard ancestorData={child} relation_type={'child'} currentAncestorGender={data.gender} key={child.ancestor_id} />))}</div>
                     <div className='ancestor-relationship' id='spouse'>SPOUSE<div className='ancestor-relationship-seperator' />{localAncestors.spouse && (<LocalAncestorCard ancestorData={localAncestors.spouse} relation_type={'spouse'} currentAncestorGender={data.gender} key={localAncestors.spouse.ancestor_id} />)}</div>
                     <div className='ancestor-relationship' id='parents'>PARENTS<div className='ancestor-relationship-seperator' />{localAncestors.parents?.map((parent) => (<LocalAncestorCard ancestorData={parent} relation_type={'parent'} currentAncestorGender={data.gender} key={parent.ancestor_id} />))}</div>
-                </div>
-                <div className="ancestor-info-container">
-                    <div className='ancestor-info'>
-                        <h1 className='ancestor-name'>{data.first_name} {data.last_name}</h1>
-                        <h2>{isAdmin && (data.ancestor_id)}</h2>
-                        <h2 className='ancestor-dates'>Born: {birthDate}</h2>
-                        <h2 className='ancestor-dates'>Died: {data.date_of_death ? (deathDate) : 'Unknown'}</h2>
-                    </div>
-                    <div className='ancestor-image' style={{backgroundImage: `url(${ancestorImageLink})`, width: '75px', height:'100px'}}/>
                 </div>
             </div>
             <div className='ancestor-bio-container'>
@@ -184,20 +185,5 @@ function Ancestor() {
     );
 }
 
-const imageLinkHelper = (imageLink, gender) => {
-    
-    let ancestorImage;
-    
-    if(imageLink){
-        ancestorImage = 'iom'
-    } else {
-        if(gender === 'm'){
-            ancestorImage = '../src/assets/placeholders/male_placeholder.gif';
-        } else {
-            ancestorImage = '../src/assets/placeholders/female_placeholder.gif';
-        }
-    }
 
-    return ancestorImage;
-}
 export default Ancestor;

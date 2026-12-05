@@ -5,6 +5,13 @@
     margin-top: 10px;
     padding: 5px;
     background: black;
-    color: white;
+    color: rgba(57, 58, 60, 1);
     justify-self: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.local-ancestor-card > p {
+    margin: 0;
 }
