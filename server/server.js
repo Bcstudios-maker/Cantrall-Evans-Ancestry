@@ -170,7 +170,7 @@ app.post("/api/InsertAncestorBiography", async (req, res) => {
     try {
         const result = await pool.query(`INSERT INTO ancestor_biographies (ancestor_id, ancestor_bio) VALUES ($1, $2) ON CONFLICT (ancestor_id) DO UPDATE SET ancestor_bio = EXCLUDED.ancestor_bio RETURNING *`, [ancestor_id, ancestor_bio]);
         console.log(result.rows);
-        return res.status(201).json({ message: 'Succesfully inserted biography'});
+        return res.status(201).json({ message: 'Succesfully inserted biography' });
     } catch (err) {
         return res.status(500).json({ message: err.message });
     }
@@ -330,21 +330,52 @@ app.get("/api/getAncestorDocuments/:ancestor_id", async (req, res) => {
 app.post('/api/editDocument', async (req, res) => {
     const { filename, filepath, ancestor_id, info_id } = req.body;
 
+    if (info_id === undefined || info_id === null || info_id === '') {
+        return res.status(400).json({
+            error: 'Missing info_id',
+            field: 'info_id'
+        });
+    }
+
+    if (ancestor_id === undefined || ancestor_id === null || ancestor_id === '') {
+        return res.status(400).json({
+            error: 'Missing ancestor_id',
+            field: 'ancestor_id'
+        });
+    }
+
     try {
+        const ancestorCheck = await pool.query('SELECT * FROM ancestors WHERE ancestor_id = $1', [ancestor_id]);
+
+        if(ancestorCheck.rowCount === 0){
+            return res.status(400).json({error: `ancestor_id ${ancestor_id} does not exist`, field: 'ancestor_id'});
+        }
         const response = await pool.query('UPDATE ancestor_info SET filename = $1, filepath = $2, ancestor_id = $3 WHERE info_id = $4', [filename, filepath, ancestor_id, info_id]);
+        
+        if (response.rowCount === 0) {
+            return res.status(404).json({
+                error: `No document found with info_id ${info_id}`,
+                field: 'info_id'
+            });
+        }
+
         res.status(200).json({ message: 'Document edited' });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        return res.status(500).json({ error: 'Internal server error' });
     }
 });
 
 app.get("/api/getDocuments", async (req, res) => {
     try {
         const result = await pool.query(`SELECT * FROM ancestor_info`);
+
+        if(result.rowCount === 0){
+            return res.status(200).json({body: 'No documents found'});
+        }
         res.status(200).json(result.rows);
     } catch (err) {
         console.log(err);
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
@@ -356,8 +387,7 @@ app.post('/api/addDocument', async (req, res) => {
         const response = await pool.query('INSERT INTO ancestor_info (filepath, filename, ancestor_id, date_added) VALUES ($1, $2, $3, NOW())', [filepath, filename, ancestor_id]);
         res.status(200).json({ message: 'Document Added' });
     } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 })
 
@@ -368,8 +398,7 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
         const response = await pool.query('DELETE FROM ancestor_info WHERE info_id = $1', [info_id]);
         res.status(200).json({ message: 'Document Deleted' });
     } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
