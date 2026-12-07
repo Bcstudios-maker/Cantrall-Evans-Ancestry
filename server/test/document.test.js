@@ -6,7 +6,7 @@ jest.mock('../database', () => ({
 
 const db = require('../database');
 const app = require('../server');
-afterEach(() => jest.clearAllMocks());
+afterEach(() => jest.resetAllMocks());
 
 //Tests for all document queries.
 

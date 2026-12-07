@@ -270,20 +270,28 @@ app.post('/api/auth/login', async (req, res) => {
         const token = jwt.sign({ id: user.user_id }, "temporary-secret", { expiresIn: '1h' });
         res.json({ token, user: { id: user.user_id, username: user.username, role: user.role } });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
 app.post('/api/addUser', async (req, res) => {
     const { username, password, role } = req.body;
+
+    if(username === null || username === '' || username === undefined){
+        return res.status(401).json({error: 'Must enter Username to create User.', field: 'username'});
+    }
+
+    if(password === null || password === '' || password === undefined){
+        return res.status(401).json({error: 'Must enter Password to create User.', field: 'password'});
+    }
+
     try {
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
         const result = await pool.query('INSERT INTO users (username, password, role) VALUES ($1,$2,$3) RETURNING *', [username, hashedPassword, role]);
-        res.status(201).json(result.rows[0]);
+        res.status(200).json(result.rows[0]);
     } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
@@ -292,10 +300,9 @@ app.delete('/api/deleteUser/:user_id', async (req, res) => {
 
     try {
         const response = await pool.query('DELETE FROM users WHERE user_id = $1', [user_id]);
-        res.status(201).json({ message: 'User deleted' });
+        res.status(200).json({ message: 'User deleted' });
     } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
@@ -305,8 +312,7 @@ app.get('/api/getUsers', async (req, res) => {
         res.json(response.rows);
         res.status(201).json({ message: 'Retrieved Users' });
     } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
