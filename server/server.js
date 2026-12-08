@@ -19,7 +19,6 @@ app.post('/api/addAncestor', async (req, res) => {
 
     const { tree_id, firstName, lastName, dob, dod, imageLink, gender, relationType, ancestor } = req.body;
 
-    console.log(firstName, lastName, dob, dod, imageLink, gender, relationType, ancestor);
 
     if (!tree_id) {
         return res.status(500).json({ message: 'Missing Tree ID' });
@@ -49,7 +48,6 @@ app.post('/api/addAncestor', async (req, res) => {
             case "parent":
                 const pcr1 = await client.query(`INSERT INTO relationships (ancestor_id, relation_id, relation_type) VALUES ($1, $2, $3)`, [newAncestorId, ancestor.ancestor_id, relationType]);
                 const cpr2 = await client.query(`INSERT INTO relationships (ancestor_id, relation_id, relation_type) VALUES ($1, $2, $3)`, [ancestor.ancestor_id, newAncestorId, 'child']);
-                console.log(pcr1, cpr2);
                 break;
             case "child":
                 if (ancestor.spouse) {
@@ -58,7 +56,6 @@ app.post('/api/addAncestor', async (req, res) => {
                         const pcr2 = await client.query(`INSERT INTO relationships (ancestor_id, relation_id, relation_type) VALUES ($1, $2, $3)`, [ancestor.spouse.ancestor_id, newAncestorId, 'parent']);
                         const cpr1 = await client.query(`INSERT INTO relationships (ancestor_id, relation_id, relation_type) VALUES ($1, $2, $3)`, [newAncestorId, ancestor.ancestor_id, relationType]);
                         const cpr2 = await client.query(`INSERT INTO relationships (ancestor_id, relation_id, relation_type) VALUES ($1, $2, $3)`, [newAncestorId, ancestor.spouse.ancestor_id, relationType]);
-                        console.log(`cpr1: ${cpr1}, cpr2: ${cpr2}, pcr1: ${pcr1}, pcr2: ${pcr2}`);
                     } catch (err) {
                         return res.status(400).json({ message: 'Could not create parent <-> child relationships ' + err.message });
                     }
@@ -92,7 +89,6 @@ app.post('/api/addAncestor', async (req, res) => {
                 }
                 break;
             default:
-                console.log('No known relation type.');
                 break;
         }
 
@@ -118,7 +114,6 @@ app.delete('/api/deleteAncestor/:ancestor_id', async (req, res) => {
 
         res.status(201).json({ message: 'Succesfully deleted ancestor' });
     } catch (err) {
-        console.log(err);
         res.status(500).json({ body: err.message });
     }
 });
@@ -144,7 +139,6 @@ app.get("/api/GetLocalAncestors/:ancestor_id", async (req, res) => {
     try {
         const relationshipResult = await pool.query(`SELECT * from relationships where ancestor_id = $1`, [ancestor_id]);
         const ancestors = await pool.query(`SELECT * from ancestors`);
-        console.log(`Relationship Result: ${relationshipResult.rows} \nAncestor Result ${ancestors.rows}`)
         res.json({ ancestors: ancestors.rows, relationships: relationshipResult.rows });
     } catch (err) {
         return res.status(400).json({ message: err.message });
@@ -157,7 +151,6 @@ app.get("/api/GetAncestorBiography/:ancestor_id", async (req, res) => {
     try {
         const ancestorBiography = await pool.query(`SELECT ancestor_bio FROM ancestor_biographies WHERE ancestor_id = $1`, [ancestor_id]);
 
-        console.log('bio ' + ancestorBiography.rows[0].ancestor_bio);
         res.status(200).json({ biography: ancestorBiography.rows[0].ancestor_bio });
     } catch (err) {
         return res.status(500).json({ message: err.message });
@@ -169,7 +162,6 @@ app.post("/api/InsertAncestorBiography", async (req, res) => {
 
     try {
         const result = await pool.query(`INSERT INTO ancestor_biographies (ancestor_id, ancestor_bio) VALUES ($1, $2) ON CONFLICT (ancestor_id) DO UPDATE SET ancestor_bio = EXCLUDED.ancestor_bio RETURNING *`, [ancestor_id, ancestor_bio]);
-        console.log(result.rows);
         return res.status(201).json({ message: 'Succesfully inserted biography' });
     } catch (err) {
         return res.status(500).json({ message: err.message });
@@ -186,10 +178,16 @@ All Tree Queries
 app.get('/api/getTrees', async (req, res) => {
     try {
         const result = await pool.query(`select * from trees`);
+
+        if (result.rows.length === 0 || result.rowCount === 0) {
+            return res.status(404).json({ error: 'No Ancestor Trees Found' });
+        }
+
         res.json(result.rows);
-        res.status(200).json({ body: 'Succesfully retrieved trees' });
+
+        res.status(200).json({ body: 'Sucessfully retrieved trees' });
     } catch (err) {
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 
 });
@@ -205,6 +203,10 @@ app.get('/api/getAncestorsInTree/:tree_id', async (req, res) => {
             WHERE tm.tree_id = $1
             `
             , [tree_id]);
+
+        if (ancestors.rowCount === 0 || ancestors.rows.length === 0) {
+            return res.status(404).json({error: 'No Ancestors Found'});
+        }
         const relationships = await pool.query(
             `
             SELECT * 
@@ -213,6 +215,10 @@ app.get('/api/getAncestorsInTree/:tree_id', async (req, res) => {
             WHERE tm.tree_id = $1
             `
             , [tree_id]);
+        
+        if (relationships.rowCount === 0 || ancestors.rows.length === 0) {
+            return res.status(404).json({error: 'No Relationships found'});
+        }
 
         res.json({ ancestors: ancestors.rows, relationships: relationships.rows });
     } catch (err) {
@@ -241,7 +247,6 @@ app.get("/api/getRelationships", async (req, res) => {
         res.json({ ancestors: ancestors.rows, relationships: relationships.rows });
 
     } catch (err) {
-        console.log(err);
         res.status(500).json({ body: err.message });
     }
 });
@@ -277,12 +282,12 @@ app.post('/api/auth/login', async (req, res) => {
 app.post('/api/addUser', async (req, res) => {
     const { username, password, role } = req.body;
 
-    if(username === null || username === '' || username === undefined){
-        return res.status(401).json({error: 'Must enter Username to create User.', field: 'username'});
+    if (username === null || username === '' || username === undefined) {
+        return res.status(401).json({ error: 'Must enter Username to create User.', field: 'username' });
     }
 
-    if(password === null || password === '' || password === undefined){
-        return res.status(401).json({error: 'Must enter Password to create User.', field: 'password'});
+    if (password === null || password === '' || password === undefined) {
+        return res.status(401).json({ error: 'Must enter Password to create User.', field: 'password' });
     }
 
     try {
@@ -291,7 +296,7 @@ app.post('/api/addUser', async (req, res) => {
         const result = await pool.query('INSERT INTO users (username, password, role) VALUES ($1,$2,$3) RETURNING *', [username, hashedPassword, role]);
         res.status(200).json(result.rows[0]);
     } catch (err) {
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -302,7 +307,7 @@ app.delete('/api/deleteUser/:user_id', async (req, res) => {
         const response = await pool.query('DELETE FROM users WHERE user_id = $1', [user_id]);
         res.status(200).json({ message: 'User deleted' });
     } catch (err) {
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -312,7 +317,7 @@ app.get('/api/getUsers', async (req, res) => {
         res.json(response.rows);
         res.status(201).json({ message: 'Retrieved Users' });
     } catch (err) {
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -325,10 +330,8 @@ app.get("/api/getAncestorDocuments/:ancestor_id", async (req, res) => {
     const { ancestor_id } = req.params;
     try {
         const result = await pool.query(`SELECT * from ancestor_info WHERE ancestor_id = $1`, [ancestor_id]);
-        console.log(result.rows);
         res.status(200).json(result.rows);
     } catch (err) {
-        console.log(err);
         res.status(500).json({ body: err.message });
     }
 });
@@ -353,11 +356,11 @@ app.post('/api/editDocument', async (req, res) => {
     try {
         const ancestorCheck = await pool.query('SELECT * FROM ancestors WHERE ancestor_id = $1', [ancestor_id]);
 
-        if(ancestorCheck.rowCount === 0){
-            return res.status(400).json({error: `ancestor_id ${ancestor_id} does not exist`, field: 'ancestor_id'});
+        if (ancestorCheck.rowCount === 0) {
+            return res.status(400).json({ error: `ancestor_id ${ancestor_id} does not exist`, field: 'ancestor_id' });
         }
         const response = await pool.query('UPDATE ancestor_info SET filename = $1, filepath = $2, ancestor_id = $3 WHERE info_id = $4', [filename, filepath, ancestor_id, info_id]);
-        
+
         if (response.rowCount === 0) {
             return res.status(404).json({
                 error: `No document found with info_id ${info_id}`,
@@ -375,13 +378,12 @@ app.get("/api/getDocuments", async (req, res) => {
     try {
         const result = await pool.query(`SELECT * FROM ancestor_info`);
 
-        if(result.rowCount === 0){
-            return res.status(200).json({body: 'No documents found'});
+        if (result.rowCount === 0) {
+            return res.status(200).json({ body: 'No documents found' });
         }
         res.status(200).json(result.rows);
     } catch (err) {
-        console.log(err);
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -393,7 +395,7 @@ app.post('/api/addDocument', async (req, res) => {
         const response = await pool.query('INSERT INTO ancestor_info (filepath, filename, ancestor_id, date_added) VALUES ($1, $2, $3, NOW())', [filepath, filename, ancestor_id]);
         res.status(200).json({ message: 'Document Added' });
     } catch (err) {
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 })
 
@@ -404,7 +406,7 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
         const response = await pool.query('DELETE FROM ancestor_info WHERE info_id = $1', [info_id]);
         res.status(200).json({ message: 'Document Deleted' });
     } catch (err) {
-        res.status(500).json({ error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
