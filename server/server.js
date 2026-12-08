@@ -220,9 +220,9 @@ app.get('/api/getAncestorsInTree/:tree_id', async (req, res) => {
             return res.status(404).json({error: 'No Relationships found'});
         }
 
-        res.json({ ancestors: ancestors.rows, relationships: relationships.rows });
+        res.status(200).json({ ancestors: ancestors.rows, relationships: relationships.rows });
     } catch (err) {
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
