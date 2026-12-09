@@ -21,14 +21,14 @@ app.post('/api/addAncestor', async (req, res) => {
 
 
     if (!tree_id) {
-        return res.status(500).json({ message: 'Missing Tree ID' });
+        return res.status(400).json({ error: 'Missing Tree ID', field: 'tree_id' });
     }
     if (!firstName || !lastName || !gender) {
-        return res.status(500).json({ message: 'Missing required fields' });
+        return res.status(400).json({ error: 'Missing required fields' });
     }
 
     if (!relationType) {
-        return res.status(500).json({ message: 'Missing required field relation_type' });
+        return res.status(400).json({ error: 'Missing required field', field: 'relation_type'});
     }
 
     const client = await pool.connect();
@@ -96,10 +96,11 @@ app.post('/api/addAncestor', async (req, res) => {
         await client.query(`INSERT INTO tree_members (tree_id, ancestor_id) VALUES ($1, $2)`, [tree_id, newAncestorId]);
 
         await client.query(`COMMIT`);
-        return res.status(201).json({ message: 'Added relationship' });
+        console.log('addAncestor body: ' + req.body);
+        return res.status(200).json({ message: 'Added Ancestor' });
     } catch (err) {
         await client.query(`ROLLBACK`);
-        return res.status(500).json({ message: err.message });
+        return res.status(500).json({ error: 'Internal Server Error' });
     } finally {
         client.release();
     }
@@ -112,9 +113,9 @@ app.delete('/api/deleteAncestor/:ancestor_id', async (req, res) => {
         await pool.query(`DELETE FROM relationships WHERE ancestor_id = $1 OR relation_id = $1`, [ancestor_id]);
         await pool.query(`DELETE FROM ancestors WHERE ancestor_id = $1 `, [ancestor_id]);
 
-        res.status(201).json({ message: 'Succesfully deleted ancestor' });
+        res.status(200).json({ message: 'Succesfully deleted ancestor' });
     } catch (err) {
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
