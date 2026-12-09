@@ -6,6 +6,7 @@ import { structureDate } from '../utils/structureDate';
 import AddAncestor from './Popups/AddAncestor';
 import EditAncestor from './Popups/EditAncestor';
 import DeleteModal from './Popups/DeleteModal';
+import { GetAncestorImageLink } from '../utils/GetAncestorImageLink';
 
 const AncestorCard = ({ data, isChild = false }) => {
     if (!data) return null;
@@ -26,6 +27,8 @@ const AncestorCard = ({ data, isChild = false }) => {
         setShowAdd(false); setShowEdit(false); setShowDelete(false);
     };
 
+    const ancestorImageLink = GetAncestorImageLink(data.ancestor_image, data.gender);
+
     let deathDate = null;
     if (data.date_of_death) {
         deathDate = structureDate(data.date_of_death);
@@ -42,13 +45,13 @@ const AncestorCard = ({ data, isChild = false }) => {
 
 
 
-                <div className="ancestor-image">
 
-                </div>
                 <div className="description-container">
                     <div className='ancestor-description'>
                         <h3>{data.first_name} {data.last_name}</h3>
                         <h4>ID: {data.ancestor_id}</h4>
+                    </div>
+                    <div className="ancestor-image" style={{ backgroundImage: `url(${ancestorImageLink})`, width: '6vw', height: '6vw', backgroundSize: 'cover', alignSelf: 'center', marginLeft: '10px', borderRadius: '0px' }}>
                     </div>
                     <div className='ancestor-dates'>
                         <p>Date of Birth: {birthDate}</p>

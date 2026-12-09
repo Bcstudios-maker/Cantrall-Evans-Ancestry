@@ -49,7 +49,7 @@ function LocalAncestorCard({ ancestorData, relation_type, currentAncestorGender 
         <Link to={{pathname: `/Ancestors/${ancestorData.ancestor_id}`}} state={ancestorData} style={{textDecoration: 'none'}}>
             <div className='local-ancestor-card' style={{ backgroundColor: ancestorData.gender === 'm' ? 'rgba(242, 241, 255, 1)' : 'rgba(255, 238, 238, 1)'}}>
                 <p>{String(relation)} of</p>
-                <div className="local-ancestor-image" style={{ backgroundImage: `url(${ancestorImageLink})`, width: '3.906vw', height: '5.208vw', backgroundSize: 'cover', alignSelf: 'center', borderRadius: '5px' }}></div>
+                <div className="local-ancestor-image" style={{ backgroundImage: `url(${ancestorImageLink})`, width: '3vw', height: '3vw', backgroundSize: 'cover', alignSelf: 'center', borderRadius: '5px' }}></div>
                 <p>{ancestorData.first_name} {ancestorData.last_name}</p>
             </div>
         </Link>

@@ -35,7 +35,7 @@ function DocumentCard({ document, user }) {
 
     return (
 
-        <div className="document-content" style={{ backgroundImage: document.image_path ? `url('${document.image_path}')` : 'none' }}>
+        <div className="document-content" style={{ backgroundImage: document.image_path ? `url('../${document.image_path}')` : 'none' }}>
             <Link to={{ pathname: `/Document/${document.info_id}` }} state={document} className={'document-link-container'} >
             <h2 className={'document-name'} style={{ fontSize: `${fontSize}px`, fontWeight: 'bold'}}>{filename}</h2>
                 <p className={'document-date'} style={{ color: 'white', fontWeight: 'bold' }}>Date Added: {dateAdded}</p>

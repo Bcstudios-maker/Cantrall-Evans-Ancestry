@@ -6,9 +6,9 @@ export const GetAncestorImageLink = (imageLink, gender) => {
         ancestorImage = 'iom'
     } else {
         if (gender === 'm') {
-            ancestorImage = '../src/assets/placeholders/male_placeholder.gif';
+            ancestorImage = '../src/assets/placeholders/male-placeholder-round.png';
         } else {
-            ancestorImage = '../src/assets/placeholders/female_placeholder.gif';
+            ancestorImage = '../src/assets/placeholders/female-placeholder-round.png';
         }
     }
 

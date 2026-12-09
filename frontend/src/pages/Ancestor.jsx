@@ -136,13 +136,13 @@ function Ancestor() {
     if (!data) { return (<><NavBar /><p>Ancestor not Found</p></>); }
 
     return (
-        <div style={{ backgroundColor: 'rgba(250, 219, 181, 0.8)' }}>
+        <div style={{ backgroundColor: 'antiquewhite' }}>
             <NavBar />
             <AddDocument show={show} handleHide={handleHide} />
             <EditBiography show={showEditBio} ancestor={data} handleHide={handleHide} bio={bio} />
             <div className='ancestor-body-container'>
                 <div className="ancestor-info-container">
-                    <div className='ancestor-image' style={{ backgroundImage: `url(${ancestorImageLink})`, width: '3.906vw', height: '5.208vw', backgroundSize: 'cover', alignSelf: 'center', marginLeft: '10px', borderRadius: '5px' }} />
+                    <div className='ancestor-image' style={{ backgroundImage: `url(${ancestorImageLink})`, width: '3.5vw', height: '3.5vw', backgroundSize: 'cover', alignSelf: 'center', marginLeft: '10px', borderRadius: '5px' }} />
                     <div className='ancestor-info'>
                         <h1 className='ancestor-name'>{data.first_name} {data.last_name}</h1>
                         <h2 className='ancestor-dates'>Born: {birthDate}</h2>
@@ -159,7 +159,7 @@ function Ancestor() {
             <div className='ancestor-bio-container'>
                 <div className='ancestor-bio'>
                     <div className='ancestor-bio-headerbutton'>
-                        {isAdmin ? (<button className='admin-button' id='edit-bio' alt='Edit Biography' title='Edit Biography' onClick={handleShowEditBio}>✎</button>) : null}
+                        {isAdmin ? (<button className='admin-button' id='edit-bio' alt='Edit Biography' title='Edit Biography' style={{ color: 'rgba(57, 58, 60, 1)'}} onClick={handleShowEditBio}>✎</button>) : null}
                         <h2 className='bio-header'>{data.first_name} {data.last_name}'s Biography: </h2>
                     </div>
                     <div className='biography-container'>
