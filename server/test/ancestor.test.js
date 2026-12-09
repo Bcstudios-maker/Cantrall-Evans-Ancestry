@@ -127,7 +127,7 @@ describe('POST /api/editAncestor/:ancestor_id', () => {
         });
 
         expect(response.statusCode).toBe(200);
-        expect(response.body).toEqual({ message: 'Edited Ancestor Successfully'});
+        expect(response.body).toEqual({ message: 'Edited Ancestor Successfully' });
         expect(db.query).toHaveBeenCalledTimes(1);
     });
 
@@ -145,5 +145,85 @@ describe('POST /api/editAncestor/:ancestor_id', () => {
         expect(response.statusCode).toBe(500);
         expect(response.body).toEqual({ error: 'Internal Server Error' });
     });
+
+});
+
+describe('GET /api/GetLocalAncestors/:ancestor_id', () => {
+
+    const ancestors = [
+        {
+            ancestor_id: 23,
+            first_name: 'Benjamin',
+            last_name: 'Cantrall',
+            date_of_birth: '2004-05-23',
+            date_of_death: null,
+            ancestor_image: null,
+            gender: 'm'
+        },
+        {
+            ancestor_id: 99,
+            first_name: 'James Robert',
+            last_name: 'Cantrall',
+            date_of_birth: '2026-09-21',
+            date_of_death: null,
+            date_of_death: null,
+            gender: 'm'
+        }
+    ];
+    const relationships = [
+        {
+            relationship_id: 196,
+            ancestor_id: 23,
+            relationship_id: 99,
+            relation_type: 'child'
+        }
+    ];
+
+    it('Returns 200 if local ancestors and relationships are found', async () => {
+        db.query.mockResolvedValueOnce({ rowCount: relationships.length, rows: relationships }).mockResolvedValueOnce({ rowCount: ancestors.length, rows: ancestors });
+
+        const response = await request(app).get('/api/GetLocalAncestors/23');
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toEqual({ relationships, ancestors });
+        expect(db.query).toHaveBeenCalledTimes(2);
+    });
+
+    it('Returns 404 if no relationships are found.', async () => {
+        db.query.mockResolvedValueOnce({ rowCount: 0, rows: [] });
+
+        const response = await request(app).get('/api/getLocalAncestors/23');
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toEqual({ error: 'No Local Ancestor Relationships Found' });
+    });
+
+    it('Returns 404 if no local ancestors are found.', async () => {
+        db.query.mockResolvedValueOnce({ rowCount: relationships.length, rows: relationships }).mockResolvedValueOnce({ rowCount: 0, rows: [] });
+
+        const response = await request(app).get('/api/getLocalAncestors/23');
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toEqual({ error: 'No Local Ancestors Found' });
+    });
+
+
+    it('Returns 500 if server fails to fetch local ancestors', async () => {
+        db.query.mockRejectedValue(new Error('DB Error'));
+
+        const response = await request(app).get('/api/GetLocalAncestors/23');
+
+        expect(response.statusCode).toBe(500);
+        expect(response.body).toEqual({ error: 'Internal Server Error' });
+    });
+
+});
+
+describe('GET /api/GetAncestorBiography/:ancestor_id', () => {
+
+    
+
+});
+
+describe('POST /api/InsertAncestorBiography', () => {
 
 });

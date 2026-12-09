@@ -139,17 +139,38 @@ app.get("/api/GetLocalAncestors/:ancestor_id", async (req, res) => {
 
     try {
         const relationshipResult = await pool.query(`SELECT * from relationships where ancestor_id = $1`, [ancestor_id]);
+        
+        if(relationshipResult.rowCount === 0 || relationshipResult.rows === 0){
+            return res.status(404).json({error: 'No Local Ancestor Relationships Found'});
+        }
+
         const ancestors = await pool.query(`SELECT * from ancestors`);
+
+        if(ancestors.rowCount === 0 || ancestors.rows === 0) {
+            return res.status(404).json({error: 'No Local Ancestors Found'});
+        }
+
         res.json({ ancestors: ancestors.rows, relationships: relationshipResult.rows });
     } catch (err) {
-        return res.status(400).json({ error: 'Internal Server Error'});
+        return res.status(500).json({ error: 'Internal Server Error'});
     }
 });
 
 app.get("/api/GetAncestorBiography/:ancestor_id", async (req, res) => {
     const { ancestor_id } = req.params;
 
+    if(!ancestor_id){
+        return res.status(400).json({error: 'Missing ancestor_id', field: 'ancestor_id'});
+    }
+
     try {
+
+        const ancestorid = await pool.query(`SELECT * FROM ancestors WHERE ancestor_id = $1`, [ancestor_id]);
+
+        if(ancestorid.rowCount === 0 || ancestorid.rows.length === 0){
+            return res.status(404).json({error: `Ancestor ${ancestor_id} does not exist.`, field: 'ancestor_id'});
+        }
+
         const ancestorBiography = await pool.query(`SELECT ancestor_bio FROM ancestor_biographies WHERE ancestor_id = $1`, [ancestor_id]);
 
         res.status(200).json({ biography: ancestorBiography.rows[0].ancestor_bio });
