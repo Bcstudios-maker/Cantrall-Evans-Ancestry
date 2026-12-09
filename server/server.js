@@ -217,7 +217,7 @@ app.get('/api/getAncestorsInTree/:tree_id', async (req, res) => {
             , [tree_id]);
         
         if (relationships.rowCount === 0 || ancestors.rows.length === 0) {
-            return res.status(404).json({error: 'No Relationships found'});
+            return res.status(404).json({error: 'No Relationships Found'});
         }
 
         res.status(200).json({ ancestors: ancestors.rows, relationships: relationships.rows });

@@ -90,13 +90,32 @@ describe('GET /api/getAncestorsInTree/:tree_id', () => {
 
     it('Returns 404 if no ancestors are found', async () => {
 
+        db.query.mockResolvedValueOnce({rowCount: 0, rows: []});
+
+        const response = await request(app).get('/api/getAncestorsInTree/0');
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toEqual({error: 'No Ancestors Found'});
+
     });
 
     it('Returns 404 if no relationships are found', async () => {
 
+        db.query.mockResolvedValueOnce({rowCount: ancestors.length, rows: ancestors}).mockResolvedValueOnce({rowCount: 0, rows: []});
+
+        const response = await request(app).get('/api/getAncestorsInTree/0');
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toEqual({error: 'No Relationships Found'});
+        expect(db.query).toHaveBeenCalledTimes(2);
+
     });
 
     it('Returns 500 if there is an Internal Server Error', async () => {
+        db.query.mockRejectedValue(new Error('DB error'));
 
+        const response = await request(app).get('/api/getAncestorsInTree/0');
+        expect(response.statusCode).toBe(500);
+        expect(response.body).toEqual({error: 'Internal Server Error'});
     });
 });
