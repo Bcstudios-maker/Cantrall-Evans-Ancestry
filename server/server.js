@@ -183,11 +183,25 @@ app.get("/api/GetAncestorBiography/:ancestor_id", async (req, res) => {
 app.post("/api/InsertAncestorBiography", async (req, res) => {
     const { ancestor_id, ancestor_bio } = req.body;
 
+    if(ancestor_id === null || ancestor_id === '' || ancestor_id.length === 0 || ancestor_id === undefined){
+        return res.status(400).json({error: 'No Ancestor ID Entered', field: 'ancestor_id'});
+    }
+
+    if(ancestor_bio === null || ancestor_bio === '' || ancestor_bio.length === 0 || ancestor_bio === undefined){
+        return res.status(400).json({error: 'No Ancestor Biography Entered', field: 'ancestor_bio'});
+    }
     try {
+        const ancestorId = await pool.query('SELECT ancestor_id FROM ancestors WHERE ancestor_id = $1', [ancestor_id]);
+
+        if(ancestorId.rowCount === 0 || ancestorId.rows.length === 0){
+            return res.status(404).json({error: `No Ancestor with ID: ${ancestor_id} Found`, field: 'ancestor_id'});
+        }
+
         const result = await pool.query(`INSERT INTO ancestor_biographies (ancestor_id, ancestor_bio) VALUES ($1, $2) ON CONFLICT (ancestor_id) DO UPDATE SET ancestor_bio = EXCLUDED.ancestor_bio RETURNING *`, [ancestor_id, ancestor_bio]);
-        return res.status(201).json({ message: 'Succesfully inserted biography' });
+        
+        return res.status(200).json({ message: 'Successfully Inserted Biography' });
     } catch (err) {
-        return res.status(500).json({ message: err.message });
+        return res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
