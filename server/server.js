@@ -455,5 +455,9 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
     }
 });
 
-app.listen(4000, () => {console.log('Listening on port 4000')});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`);
+  });
+}
 module.exports = app;
