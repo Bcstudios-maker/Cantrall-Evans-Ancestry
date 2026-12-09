@@ -113,7 +113,7 @@ app.delete('/api/deleteAncestor/:ancestor_id', async (req, res) => {
         await pool.query(`DELETE FROM relationships WHERE ancestor_id = $1 OR relation_id = $1`, [ancestor_id]);
         await pool.query(`DELETE FROM ancestors WHERE ancestor_id = $1 `, [ancestor_id]);
 
-        res.status(200).json({ message: 'Succesfully deleted ancestor' });
+        res.status(200).json({ message: 'Successfully Deleted Ancestor' });
     } catch (err) {
         res.status(500).json({ error: 'Internal Server Error'});
     }

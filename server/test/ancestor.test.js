@@ -94,3 +94,24 @@ describe('POST /api/addAncestor', () => {
 
 });
 
+describe('DELETE /api/deleteAncestor/:ancestor-id', () => {
+
+    it('Returns 200 and message if ancestor is successfully deleted', async () => {
+        const response = await request(app).delete('/api/deleteAncestor/23');
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toEqual({message: 'Successfully Deleted Ancestor'});
+        expect(db.query).toHaveBeenCalledTimes(3);
+    });
+
+    it('Returns 500 if db fails to delete', async () => {
+        db.query.mockRejectedValue(new Error('DB Error'));
+
+        const response = await request(app).delete('/api/deleteAncestor/23');
+
+        expect(response.statusCode).toBe(500);
+        expect(response.body).toEqual({error: 'Internal Server Error'});
+    });
+
+});
+
