@@ -11,6 +11,8 @@ app.use(cors());
 
 require('dotenv').config();
 
+const PORT = process.env.PORT
+
 /**
  * All Specific Ancestor Queries (Being queries that are done to add, edit, retrieve, or delete one ancestor rather than look at a whole tree.)
  */
