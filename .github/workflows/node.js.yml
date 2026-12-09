@@ -40,6 +40,7 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
+      - run: npm ci
       - run: npm test test/ancestor.test.js
       - run: npm test test/document.test.js
       - run: npm test test/tree.test.js
