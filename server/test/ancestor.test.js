@@ -219,11 +219,48 @@ describe('GET /api/GetLocalAncestors/:ancestor_id', () => {
 });
 
 describe('GET /api/GetAncestorBiography/:ancestor_id', () => {
+    const biography = { ancestor_bio: 'Benjamin Cantrall was born on May 23, 2004. Under auspicious star sign.'};
+    it('Returns 200 and ancestors biography', async () => {
+        db.query.mockResolvedValueOnce({rowCount: 1, rows: [{ancestor_id: 23}]}).mockResolvedValueOnce({ rowCount: 1, rows: [biography] });
 
-    
+        const response = await request(app).get('/api/GetAncestorBiography/23');
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toEqual({biography: biography.ancestor_bio});
+        expect(db.query).toHaveBeenCalledTimes(2);
+
+    });
+
+    it(`Returns 400 if ancestor_id cannot be resolved to an integer`, async () => {
+        
+        const response = await request(app).get('/api/GetAncestorBiography/a');
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body).toEqual({error: 'Missing ancestor_id', field: 'ancestor_id'});
+
+    });
+
+    it('Returns 404 if no ancestor with that ancestor_id exists', async () => {
+
+        db.query.mockResolvedValueOnce({rowCount: 0, rows: []});
+
+        const response = await request(app).get('/api/GetAncestorBiography/999');
+
+        expect(response.statusCode).toBe(404);
+        expect(response.body).toEqual({error: 'Ancestor 999 does not exist', field: 'ancestor_id'});
+    });
+
+    it('Returns 500 when server error', async () => {
+        db.query.mockRejectedValue(new Error('DB Error'));
+
+        const response = await request(app).get('/api/GetAncestorBiography/123');
+        expect(response.statusCode).toBe(500);
+        expect(response.body).toEqual({error: 'Internal Server Error'});
+
+    });
 
 });
 
 describe('POST /api/InsertAncestorBiography', () => {
-
+    
 });
