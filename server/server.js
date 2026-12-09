@@ -128,9 +128,9 @@ app.post('/api/editAncestor/:ancestor_id', async (req, res) => {
 
     try {
         const result = await pool.query(`UPDATE ancestors SET first_name = $1, last_name = $2, date_of_birth = $3, date_of_death = $4, ancestor_image = $5 WHERE ancestor_id = $6`, [firstName, lastName, dob, dod, imageLink, ancestor_id]);
-        res.status(200).json({ message: 'Edited Ancestor successfully.' });
+        res.status(200).json({ message: 'Edited Ancestor Successfully' });
     } catch (err) {
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error'});
     }
 })
 
@@ -142,7 +142,7 @@ app.get("/api/GetLocalAncestors/:ancestor_id", async (req, res) => {
         const ancestors = await pool.query(`SELECT * from ancestors`);
         res.json({ ancestors: ancestors.rows, relationships: relationshipResult.rows });
     } catch (err) {
-        return res.status(400).json({ message: err.message });
+        return res.status(400).json({ error: 'Internal Server Error'});
     }
 });
 

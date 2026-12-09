@@ -100,7 +100,7 @@ describe('DELETE /api/deleteAncestor/:ancestor-id', () => {
         const response = await request(app).delete('/api/deleteAncestor/23');
 
         expect(response.statusCode).toBe(200);
-        expect(response.body).toEqual({message: 'Successfully Deleted Ancestor'});
+        expect(response.body).toEqual({ message: 'Successfully Deleted Ancestor' });
         expect(db.query).toHaveBeenCalledTimes(3);
     });
 
@@ -110,8 +110,40 @@ describe('DELETE /api/deleteAncestor/:ancestor-id', () => {
         const response = await request(app).delete('/api/deleteAncestor/23');
 
         expect(response.statusCode).toBe(500);
-        expect(response.body).toEqual({error: 'Internal Server Error'});
+        expect(response.body).toEqual({ error: 'Internal Server Error' });
     });
 
 });
 
+describe('POST /api/editAncestor/:ancestor_id', () => {
+
+    it('Returns 200 and message if ancestor is succesfully added', async () => {
+        const response = await request(app).post('/api/editAncestor/23').send({
+            imageLink: null,
+            firstName: 'ASD',
+            lastName: 'ASD',
+            dob: '2004-01-01',
+            dod: null
+        });
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toEqual({ message: 'Edited Ancestor Successfully'});
+        expect(db.query).toHaveBeenCalledTimes(1);
+    });
+
+    it('Returns 500 if fails to add ancestor', async () => {
+        db.query.mockRejectedValue(new Error('DB Error'));
+
+        const response = await request(app).post('/api/editAncestor/23').send({
+            imageLink: null,
+            firstName: 'ASD',
+            lastName: 'ASD',
+            dob: '2004-01-01',
+            dod: null
+        });
+
+        expect(response.statusCode).toBe(500);
+        expect(response.body).toEqual({ error: 'Internal Server Error' });
+    });
+
+});
