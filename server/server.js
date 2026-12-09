@@ -236,6 +236,10 @@ app.get("/api/getRelationships", async (req, res) => {
             `
         );
 
+        if (ancestors.rowCount === 0 || ancestors.rows.length === 0) {
+            return res.status(404).json({error: 'No Ancestors Found'});
+        }
+
         const relationships = await pool.query(
             `
             SELECT r.*
@@ -244,10 +248,14 @@ app.get("/api/getRelationships", async (req, res) => {
             `
         );
 
-        res.json({ ancestors: ancestors.rows, relationships: relationships.rows });
+        if (relationships.rowCount === 0 || relationships.rows.length === 0) {
+            return res.status(404).json({error: 'No Relationships Found'});
+        }
+        
+        res.status(200).json({ ancestors: ancestors.rows, relationships: relationships.rows });
 
     } catch (err) {
-        res.status(500).json({ body: err.message });
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
