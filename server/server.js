@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./database");
@@ -8,8 +9,6 @@ const app = express();
 
 app.use(express.json());
 app.use(cors());
-
-require('dotenv').config();
 
 const PORT = process.env.PORT
 

@@ -1,0 +1,10 @@
+services:
+  server:
+    build: .
+    ports:
+      - '9000:9000'
+    image: postgres:latest
+    environment:
+      - name=value
+  frontend:
+    build: ../frontend
