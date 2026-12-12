@@ -159,7 +159,7 @@ function Ancestor() {
             <div className='ancestor-bio-container'>
                 <div className='ancestor-bio'>
                     <div className='ancestor-bio-headerbutton'>
-                        {isAdmin ? (<button className='admin-button' id='edit-bio' alt='Edit Biography' title='Edit Biography' style={{ color: 'rgba(57, 58, 60, 1)'}} onClick={handleShowEditBio}>✎</button>) : null}
+                        {isAdmin ? (<button className='admin-button' id='edit-bio' alt='Edit Biography' title='Edit Biography' style={{ color: 'rgba(57, 58, 60, 1)' }} onClick={handleShowEditBio}>✎</button>) : null}
                         <h2 className='bio-header'>{data.first_name} {data.last_name}'s Biography: </h2>
                     </div>
                     <div className='biography-container'>
@@ -167,17 +167,21 @@ function Ancestor() {
                     </div>
                 </div>
                 <div className='ancestor-documents'>
-                    {
-                        isAdmin ?
-                            (
-                                <div className='admin-buttons' id='admin-buttons-container'>
-                                    <button className='admin-button' id='add-document' alt='Add Document' title='Add Document' onClick={handleShow}>+</button>
-                                </div>
-                            ) : null
-                    }
-                    <ul className="document-grid">
-                        {documents?.map((document) => (<li key={document.info_id}><DocumentCard document={document} user={user} key={document.info_id} /></li>))}
-                    </ul>
+                    <div className='documentsgrid-header'>
+                        <h1>{data.first_name}'s Documents, Images, & Information</h1>
+                        {
+                            isAdmin ?
+                                (
+                                    <div className='admin-buttons' id='admin-buttons-container'>
+                                        <button className='admin-button' id='add-document' alt='Add Document' title='Add Document' onClick={handleShow}>+</button>
+                                    </div>
+                                ) : null
+                        }
+
+                    </div>
+                    <div className="documents-grid">
+                        {documents?.map((document) => (<DocumentCard document={document} user={user} key={document.info_id} />))}
+                    </div>
                 </div>
             </div>
         </div>

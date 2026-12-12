@@ -38,14 +38,14 @@ function DocumentCard({ document, user }) {
         <div className="document-content" style={{ backgroundImage: document.image_path ? `url('../${document.image_path}')` : 'none' }}>
             <Link to={{ pathname: `/Document/${document.info_id}` }} state={document} className={'document-link-container'} >
             <h2 className={'document-name'} style={{ fontSize: `${fontSize}px`, fontWeight: 'bold'}}>{filename}</h2>
-                <p className={'document-date'} style={{ color: 'white', fontWeight: 'bold' }}>Date Added: {dateAdded}</p>
+                <p className={'document-date'} >Date Added: {dateAdded}</p>
                 <EditInfo show={showEdit} handleHide={handleHide} document={document} />
                 <DeleteModal show={showDelete} handleHide={handleHide} data={document} />
             </Link>
             {isAdmin && (
                 <div className='document-buttons' >
                     <button className='document-button' id='delete-document' alt='Delete Document' onClick={handleShowDelete}>X</button>
-                    <button className='admin-button' id='edit-info' alt='Edit Ancestor Info' onClick={handleShowEdit}>✎</button>
+                    <button className='document-button' id='edit-info' alt='Edit Ancestor Info' onClick={handleShowEdit}>✎</button>
                 </div>
             )}
 

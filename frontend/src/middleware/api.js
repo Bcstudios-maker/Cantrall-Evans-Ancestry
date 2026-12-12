@@ -1,8 +1,6 @@
-require('dotenv').config();
 
-const SERVER_LINK = process.env.SERVER_LINK;
-const PORT = process.env.PORT;
 
+const SERVER_LINK = import.meta.env.VITE_SERVER_LINK;
 // Ancestor API calls
 
 export const addAncestor = async ({ tree_id, firstName, lastName, dob, dod, imageLink, gender, relationType, ancestor }) => {

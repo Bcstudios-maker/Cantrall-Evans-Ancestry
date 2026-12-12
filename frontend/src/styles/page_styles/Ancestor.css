@@ -1,4 +1,4 @@
-.ancestor-body-container { 
+.ancestor-body-container {
     display: flex;
     justify-self: center;
     flex-direction: column;
@@ -59,10 +59,11 @@
     gap: 25px;
 }
 
-.ancestor-info > h1 {
+.ancestor-info>h1 {
     font-size: 64px;
     color: rgba(57, 58, 60, 1);
 }
+
 .ancestor-info h2 {
     font-size: 40px;
     color: rgba(57, 58, 60, 1);
@@ -82,7 +83,7 @@
     justify-self: center;
     background-color: antiquewhite;
     color: rgba(57, 58, 60, 1);
-    
+
 }
 
 .ancestor-bio {
@@ -103,7 +104,7 @@
 
 #edit-bio {
     align-self: center;
-    
+
 }
 
 .bio-header {
@@ -117,7 +118,8 @@
 /*  This is styling for the document grid.  */
 
 .ancestor-documents {
-    padding-top: 50px;
+    padding-top: 5vw;
+    padding-bottom: 5vw;
     background-color: antiquewhite;
     background-size: cover;
 }
@@ -138,6 +140,26 @@
     cursor: pointer;
     background-color: rgba(21, 255, 0, 0.365);
     box-shadow: 0 0 10px 0 rgba(21, 255, 0, 0.365);
+}
+
+.documentsgrid-header>h1 {
+    justify-self: center;
+    font-size: 52px;
+    margin: 2.5vw 0 2.5vw 0;
+}
+
+.documents-grid {
+    display: grid;
+    background: none;
+    grid: 35vw / 25vw auto auto;
+    justify-content: stretch;
+    justify-self: center;
+    align-self: center;
+    min-height: 31.25vw;
+    max-height: 62.5vw;
+    width: 90%;
+    padding: 2.5vw 2.5vw 2.5vw 2.5vw;
+    gap: 25px;
 }
 
 /*
@@ -170,4 +192,3 @@
     height: 35px;
     transition: background-color 0.5s, box-shadow 0.5s;
 }
-

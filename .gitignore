@@ -29,5 +29,8 @@ node_modules/
 .env.production
 /frontend/build/
 
+/server/.env
+
 dockerfile
 .dockerignore
+compose.yaml
