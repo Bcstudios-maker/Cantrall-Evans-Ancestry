@@ -173,7 +173,7 @@ function Ancestor() {
                             isAdmin ?
                                 (
                                     <div className='admin-buttons' id='admin-buttons-container'>
-                                        <button className='admin-button' id='add-document' alt='Add Document' title='Add Document' onClick={handleShow}>+</button>
+                                        <button className='admin-button' id='add-document' alt='Add Document' title='Add Document' onClick={handleShow}>✚</button>
                                     </div>
                                 ) : null
                         }
