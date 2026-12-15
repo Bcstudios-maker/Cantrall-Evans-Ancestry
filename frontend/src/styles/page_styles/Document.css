@@ -21,36 +21,77 @@ Cant embed message styling
     height: 25vw;
 }
 
-.cant-embed-container > h1 {
+.cant-embed-container>h1 {
     font-size: 4vw;
 }
 
-.cant-embed-container > p {
+.cant-embed-container>p {
     font-size: 2vw;
     font-weight: 600;
     margin-top: 2vw;
 }
 
+/* Open Original Content Button Styling */
+
 .open-original-content {
+    position: relative;
+    display: flex;
     margin-top: 2vw;
     width: 15vw;
     height: 3.5vw;
     border: none;
     border-radius: 20px;
-    background-color: #085296;
+    background: none;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
     transform: scale(1);
     transition: transform 0.75s ease-in-out;
     will-change: transform;
 }
 
+.open-original-content::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    border-radius: inherit;
+    inset: 0;
+    background-color: none;
+    filter: blur(8px);
+    transition: inset 0.5s ease-in-out;
+    will-change: inset;
+    background-color: #0851967d;
+    z-index: -2;
+}
+
+.open-original-content:hover::after {
+    inset: -0.25vw;
+}
+
+.open-original-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: #085296;
+    border-radius: inherit;
+}
+
 .open-original-content:hover {
     cursor: pointer;
     transform: scale(1.02);
-}   
-
-.open-original-content > a {
-    color: white;
-    text-decoration: none;
-    font-size: 1.25vw;
 }
 
+.open-original-content>a {
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1.25vw;
+}
