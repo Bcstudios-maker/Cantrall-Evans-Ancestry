@@ -33,6 +33,7 @@ function Home() {
     const handleSearch = (e) => {
         setSearchQuery(e.target.value);
     };
+
     const handleSubmit = (e) => {
         e.preventDefault();
         setFinalQuery(searchQuery);
@@ -70,9 +71,9 @@ function Home() {
                         <button type="submit" className='search-btn'>SEARCH</button>
                     </form>
                 </section>
-                <section className="documents-grid">
-                    <div className='documents-seperator'></div>
-                    <div className='grid-container'>
+                <section className="documents-grid-container">
+                    <div className='documents-seperator'/>
+                    <div className="documents-grid">
                         {documents.map((document) => (String(document.filename.toLowerCase()).startsWith(finalQuery.toLowerCase())) && <DocumentCard document={document} key={document.info_id} />)}
                     </div>
                 </section>

@@ -81,7 +81,7 @@ export const getAncestorDocuments = async ({ ancestor_id }) => {
 }
 
 export const getDocuments = async () => {
-    const response = await fetch('${SERVER_LINK}/api/getDocuments');
+    const response = await fetch(`${SERVER_LINK}/api/getDocuments`);
     if (!response.ok) {
         throw new Error('Failed to fetch ancestor documents.');
     }

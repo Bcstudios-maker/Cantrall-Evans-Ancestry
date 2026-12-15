@@ -4,7 +4,7 @@
     display: flex;
     flex-direction: column;
     justify-self: center;
-    color: white;
+    color: antiquewhite;
 }
 
 /*
@@ -48,7 +48,7 @@ About Us Section Styling
 */
 
 .about-us {
-    height: 35vw;
+    height: 36vw;
     display: flex;
     flex-direction: row;
     color: black;   
@@ -64,18 +64,18 @@ About Us Section Styling
 .about-content {
     width: 75%;
     text-align: center;
-    background-color: rgba(164, 120, 67, 0.27);
+    background-color: antiquewhite;
     color: black;
 }
 
 .about-content h1 {
     font-size: 3.661vw;
-    margin-top: 25px;
+    margin-top: 20px;
+    margin-bottom: 5px;
 }
 
 .about-content p {
     text-align: center;
-    margin: 25px 25px 0 25px;
     font-size: 0.994vw;
     font-weight: 500;
 }
@@ -97,6 +97,8 @@ Document Search Section Styling
     margin-top: 80px;
     margin-bottom: 30px;
     justify-self: center;
+    text-align: center;
+    font-size: 2.71vw;
 }
 
 .search-form {
@@ -144,29 +146,32 @@ Document Search Section Styling
 
 */
 
-.documents-grid {
-    background-color: rgba(164, 120, 67, 0.224);
-    width: 100%;
+.documents-grid-container {
+    padding-top: 2.5vw;
     display: flex;
     flex-direction: column;
+    gap: 3vw;
     align-items: center;
+    width: 100%;
+    height: 50vw;
+    max-height: fit-content;
+    background-color: rgba(164, 120, 67, 0.224);
 }
 
 .documents-seperator {
     width: 85%;
     height: 5px;
-    border-radius: 5px;
+
     background-color: black;
 
 }
 
-.grid-container {
+.documents-grid {
     display: grid;
-    grid: 500px / 25vw auto auto;
+    grid: 35vw / 25vw auto auto;
     justify-content: stretch;
     min-height: 31.25vw;
     max-height: 62.5vw;
-    width: 90%;
-    padding-top: 2.604vw;
-    gap: 25px;
+    width: 100%;
+    gap: 5vw;
 }

@@ -16,12 +16,15 @@ Document Content container styling
     background-size: cover;
     height: 100%;
     width: 100%;
-    transition: scale 0.5s;
+    scale: 1;
+    transition: scale 0.5s ease;
+    will-change: scale;
+    backface-visibility: hidden;
 }
 
 .document-content:hover {
     cursor: pointer;
-    scale: 1.005;
+    scale: 1.02;
 }
 
 /*
@@ -73,7 +76,6 @@ Document Content container styling
     height: 3.5vw;
     width: 97%;
     gap: 2.5vw;
-
 }
 
 .document-button {
@@ -86,7 +88,7 @@ Document Content container styling
     text-align: center;
     font-weight: bold;
     color: rgba(57, 58, 60, 1);
-    transition: background-color 0.5s, box-shadow 0.5s;
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
 }
 
 #edit-info:hover {
