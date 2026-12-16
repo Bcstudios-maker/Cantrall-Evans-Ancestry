@@ -1,163 +1,151 @@
-.admin-panel {
+.admin-container {
     display: flex;
     flex-direction: column;
-    min-height: 50em;
-    width: 50em;
-    justify-self: center;
-    margin-top: 2em;
-    background-color: rgb(37, 37, 37);
-    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: fit-content;
+    height: 150vw;
 }
 
-.admin-panel h1 {
-    color: white;
-    margin-top: 1em;
+/*
+
+    Admin Panel Styling
+
+*/
+
+.admin-panel-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    top: 8vw;
 }
 
+.admin-panel-container>h1 {
+    font-size: 4vw;
+    text-align: center;
+}
+
+.admin-divider {
+    width: 80%;
+    height: 0.25vw;
+    margin: 2vw 0 2vw 0;
+    background-color: rgba(57, 58, 60, 1);
+}
+
+/* Administrator Add User */
 .admin-add-user {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-self: center;
-    width: 90%;
-    height: 10em;
+    width: 35%;
+    height: 20vw;
 }
 
-.admin-divider {
-    align-self: center;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    width: 90%;
-    height: 5px;
-    background-color: white;
+.admin-add-user>h2 {
+    font-size: 2.5vw;
+    text-align: center;
 }
 
-.admin-add-user h2 {
-    color: white;
-    margin-bottom: 0.5em;
-}
-
-.add-form {
+.admin-add-user>.add-form {
     display: flex;
     flex-direction: column;
-    align-self: center;
-    gap: 1em;
-    width: 90%;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5vw;
+    width: 100%;
+    height: 8vw;
 }
 
 .add-input {
-    align-self: center;
-    background-color: rgb(54, 54, 54);
-    box-shadow:  0 0px 10px 0px black;
-    border-style: none;
-    border-radius: 15px;
-    width: 50%;
-    height: 25px;
-    font-size: 100%;
-    color: white;
+    width: 90%;
+    height: 2.5vw;
+    font-size: 1.2vw;
+    font-weight: 600;
     padding-left: 10px;
-    font-weight: bolder;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    transition: box-shadow 0.3s;
-}
-
-.add-input::placeholder {
-    font-size: 100%;
-    color: white;
+    border-radius: 8px;
+    border: none;
     
-}
-
-.add-input:hover {
-    cursor: pointer;
+    background-color: rgb(250, 240, 226);
+    color: rgba(57, 58, 60, 1);
+    transition: background-color 0.5s ease-in-out;
 }
 
 .add-input:focus {
     outline: none;
-    box-shadow: 0px 0px 10px 0px rgb(179, 179, 179);
+    background-color: rgb(211, 199, 182);
 }
 
-/* Administrator add user menu dropdown role selector */
-
-.add-dropdown {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
+/* Add User Roles Dropdown */
 .dropdown-form {
     display: flex;
     flex-direction: column;
-    gap: 1em;
-    margin-top: 1em;
-    width: 90%;
+    justify-content: center;
+    align-items: center;
+    gap: 1vw;
+    width: 100%;
+    height: 7vw;
 }
 
 .dropdown-select {
-    align-self: center;
-    min-width: 22%;
-    max-width: 22%;
-    height: 25px;
-    color: white;
-    font-size: 100%;
-    border-style: none;
-    border-radius: 10px;
-    vertical-align: 0;
-    text-align: center;
-    background-color: rgb(54, 54, 54);
-    box-shadow:  0 0px 5px 0 black;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-weight: bolder;
-    transition: box-shadow 0.3s;
-}
-
-.dropdown-select:hover {
-    cursor: pointer;
+    height: 2vw;
+    width: 8vw;
+    font-size: 1vw;
+    font-weight: 500;
+    border: none;
+    background-color: rgb(250, 240, 226);
+    transition: background-color 0.5s ease-in-out;
 }
 
 .dropdown-select:focus {
-    box-shadow: 0px 0px 10px 0px rgb(179, 179, 179);
+    cursor: pointer;
+    outline: none;
+    background-color: rgb(211, 199, 182);
+    
 }
-
-/* Drop Down menu add users button */
 
 .dropdown-button {
-    align-self: center;
-    width: 15%;
-    height: 30px;
-    border-style: none;
-    border-radius: 10px;
-    font-size: 100%;
-    background-color: rgb(54,54,54);
+    position: relative;
+    width: 10vw;
+    height: 2.5vw;
+    border: none;
+    border-radius: 15px;
+    background: none;
     color: white;
-    font-weight: bolder;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    transition: background-color 0.75s, box-shadow 0.75s;
-  
+    font-size: 1.25vw;
+    font-weight: 500;
+
 }
 
-.dropdown-button:hover {
-    cursor: pointer;
-    background-color: darkgrey;
-    box-shadow: 0px 0px 10px 0px rgb(179, 179, 179);
+.dropdown-button::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+    inset: 0;
+    background-color: #085296;
+    transition: inset 0.6s ease-in-out;
+
 }
 
-/* Removing users styling */
-
-.admin-remove-user{
-    display: flex;
-    flex-direction: column;
+.dropdown-button:hover::after {
+    inset: -0.25vw;
 }
 
-#removeUsers {
-    color: white;
-    margin-top: 1em;
-    margin-bottom: 1em;
+.dropdown-button::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    border-radius: inherit;
+    inset: -0.01vw;
+    background-color: #085296;
+    filter: blur(10px);
+    transition: inset 0.6s ease-in-out;
 }
 
-.users-grid {
-    display: grid;
-    height: fit-content;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 1.5em;
-    margin: 0px 1em 0px 1em;
+.dropdown-button:hover::before {
+    inset: -0.26vw;
 }

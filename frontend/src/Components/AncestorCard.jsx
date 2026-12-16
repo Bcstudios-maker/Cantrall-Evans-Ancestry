@@ -51,9 +51,6 @@ const AncestorCard = ({ data, isChild = false }) => {
 
                 {(!isChild) && (<><Handle type='source' position={Position.Bottom} id={`as${ancestor_id}`} /><Handle type='target' position={Position.Top} id={`at${ancestor_id}`} /></>)}
 
-
-
-
                 <div className="description-container">
                     <div className='ancestor-description'>
                         <h3>{data.first_name} {data.last_name}</h3>

@@ -40,30 +40,33 @@ function Admin() {
     return (
         <>
             <NavBar />
-            <div className="admin-panel">
-                <h1>ADMINISTRATOR PANEL</h1>
-                <div className="admin-divider"></div>
-                <div className="admin-add-user">
-                    <h2>ADD USERS</h2>
-                    <form className="add-form">
-                        <input type='text' placeholder="Enter username..." className="add-input" onChange={(e) => setUsername(e.target.value)}></input>
-                        <input type='password' placeholder="Enter password..." className="add-input" onChange={(e) => setPassword(e.target.value)}></input>
-                    </form>
-                    <div className="add-dropdown">
-                        <form className="dropdown-form" onSubmit={handleAddUser} >
-                            <select className="dropdown-select" onChange={(e) => setRole(e.target.value)}>
-                                <option value="viewer">Viewer</option>
-                                <option value="mod">Moderator</option>
-                                <option value="admin">Administrator</option>
-                            </select>
-                            <button className="dropdown-button" type="submit">ADD USER</button>
+            <div className="admin-container">
+                <div className="admin-panel-container">
+                    <h1>ADMINISTRATOR PANEL</h1>
+                    <div className='admin-divider'/>
+                    <div className="admin-add-user">
+                        <h2>ADD USERS</h2>
+                        <form className="add-form">
+                            <input type='text' placeholder="Enter username..." className="add-input" onChange={(e) => setUsername(e.target.value)}></input>
+                            <input type='password' placeholder="Enter password..." className="add-input" onChange={(e) => setPassword(e.target.value)}></input>
                         </form>
+                        <div className="add-user-dropdown">
+                            <form className="dropdown-form" onSubmit={handleAddUser} >
+                                <select className="dropdown-select" onChange={(e) => setRole(e.target.value)}>
+                                    <option value="viewer">Viewer</option>
+                                    <option value="mod">Moderator</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                                <button className="dropdown-button" type="submit">ADD USER</button>
+                            </form>
+                        </div>
                     </div>
-                </div>
-                <div className="admin-remove-user">
-                    <h2 id="removeUsers">REMOVE USERS</h2>
-                    <div className="users-grid">
-                        {users.map((user) => (<UserCard user={user} key={user.user_id} />))}
+
+                    <div className="admin-remove-user">
+                        <h2 id="removeUsers">REMOVE USERS</h2>
+                        <div className="users-grid">
+                            {users.map((user) => (<UserCard user={user} key={user.user_id} />))}
+                        </div>
                     </div>
                 </div>
             </div>
