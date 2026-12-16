@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 2em;
-    height: 40em;
+    height: 70vw;
 }
 
 .trees-content h1 {

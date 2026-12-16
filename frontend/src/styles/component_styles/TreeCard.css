@@ -5,7 +5,7 @@ Tree Card Content Styling
 */
 
 .card-content {
-    background-color: rgb(202, 168, 123);
+    background-color: rgba(178, 140, 93, 1);
     display: flex;
     flex-direction: column;
     border-radius: 25px;
@@ -32,9 +32,10 @@ Tree Card Content Styling
 }
 
 .tree-info {
+    padding: 0.75vw;
     width: 100%;
     height: 15vw;
-    background-color: black;
+    background-color: rgb(204, 160, 106);
 }
 
 /*
