@@ -26,7 +26,7 @@ function TreeCard({ tree }) {
                 {tree.tree_info ? (<p>{tree.tree_info}</p>) : (<p>Tree Information Could Not Be Loaded</p>)}
             </div>
             <div className="tree-buttons">
-                <Link to={{ pathname: `/Trees/Ancestors/${tree.tree_id}` }} style={{ textDecoration: 'none', alignSelf: 'center' }}><button className='tree-button' id='view-tree' alt='View Tree' >⌕</button></Link>
+                <button className='tree-button' id='view-tree' alt='View Tree' ><Link to={{ pathname: `/Trees/Ancestors/${tree.tree_id}` }}>⌕</Link></button>
             </div>
         </div>
     );

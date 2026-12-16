@@ -1,12 +1,14 @@
 import '../styles/page_styles/Ancestors.css'
 
-import { useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import NavBar from "../Components/NavBar";
 
 import AncestorCard from "../Components/AncestorCard";
 import AncestryTree from '../Components/AncestryTree';
-function Ancestors() {
 
+
+function Ancestors() {
+    
     return (
         <>
             <NavBar />

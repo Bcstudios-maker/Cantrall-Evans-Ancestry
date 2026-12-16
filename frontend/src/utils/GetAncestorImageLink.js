@@ -1,16 +1,30 @@
-export const GetAncestorImageLink = (imageLink, gender) => {
+export const GetAncestorImageLink = (imageLink, gender, isTreeAncestorTree) => {
 
-    let ancestorImage;
+    let ancestorImage = '';
 
-    if (imageLink) {
-        ancestorImage = 'iom'
-    } else {
-        if (gender === 'm') {
-            ancestorImage = '../src/assets/placeholders/male-placeholder-round.png';
+
+    if (isTreeAncestorTree) {
+        if (imageLink) {
+            ancestorImage = `./${imageLink}`
         } else {
-            ancestorImage = '../src/assets/placeholders/female-placeholder-round.png';
+            if (gender === 'm') {
+                ancestorImage = '../../src/assets/placeholders/male-placeholder-round.png';
+            } else {
+                ancestorImage = '../../src/assets/placeholders/female-placeholder-round.png';
+            }
+        }
+    } else {
+        if (imageLink) {
+            ancestorImage = `${imageLink}`;
+        } else {
+            if (gender === 'm') {
+                ancestorImage += '../src/assets/placeholders/male-placeholder-round.png';
+            } else {
+                ancestorImage += '../src/assets/placeholders/female-placeholder-round.png';
+            }
         }
     }
+
 
     return ancestorImage;
 }

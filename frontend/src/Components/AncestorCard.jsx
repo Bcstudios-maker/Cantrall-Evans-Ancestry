@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+
+
+
 import '../styles/component_styles/AncestorCard.css'
 import { Handle, Position } from '@xyflow/react';
 import { Link } from 'react-router-dom';
@@ -7,18 +10,23 @@ import AddAncestor from './Popups/AddAncestor';
 import EditAncestor from './Popups/EditAncestor';
 import DeleteModal from './Popups/DeleteModal';
 import { GetAncestorImageLink } from '../utils/GetAncestorImageLink';
+import { InFamilyTreeContext } from '../context/InFamilyTreeContext';
 
 const AncestorCard = ({ data, isChild = false }) => {
+
+    const inFamilyTree = useContext(InFamilyTreeContext);
+    const [showAdd, setShowAdd] = useState(false);
+    const [showEdit, setShowEdit] = useState(false);
+    const [showDelete, setShowDelete] = useState(false);
+
     if (!data) return null;
+
+
     const user = JSON.parse(localStorage.getItem('user'));
     const isAdmin = user?.role?.toLowerCase() === 'admin' ? true : false;
     const birthDate = structureDate(data.date_of_birth);
 
     const ancestor_id = data.ancestor_id;
-
-    const [showAdd, setShowAdd] = useState(false);
-    const [showEdit, setShowEdit] = useState(false);
-    const [showDelete, setShowDelete] = useState(false);
 
     const handleShowAdd = () => setShowAdd(true);
     const handleShowEdit = () => setShowEdit(true);
@@ -27,7 +35,7 @@ const AncestorCard = ({ data, isChild = false }) => {
         setShowAdd(false); setShowEdit(false); setShowDelete(false);
     };
 
-    const ancestorImageLink = GetAncestorImageLink(data.ancestor_image, data.gender);
+    const ancestorImageLink = GetAncestorImageLink(data.ancestor_image, data.gender, inFamilyTree);
 
     let deathDate = null;
     if (data.date_of_death) {
