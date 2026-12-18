@@ -53,9 +53,9 @@ function Admin() {
                         <div className="add-user-dropdown">
                             <form className="dropdown-form" onSubmit={handleAddUser} >
                                 <select className="dropdown-select" onChange={(e) => setRole(e.target.value)}>
-                                    <option value="viewer">Viewer</option>
-                                    <option value="mod">Moderator</option>
-                                    <option value="admin">Administrator</option>
+                                    <option className='dropdown-option' value="viewer">Viewer</option>
+                                    <option className='dropdown-option' value="mod">Moderator</option>
+                                    <option className='dropdown-option' value="admin">Administrator</option>
                                 </select>
                                 <button className="dropdown-button" type="submit">ADD USER</button>
                             </form>

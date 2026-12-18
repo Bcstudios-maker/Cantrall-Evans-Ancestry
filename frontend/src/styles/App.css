@@ -2,3 +2,8 @@ body {
     background-color: antiquewhite;
     
 }
+
+.main-content {
+    display: flex;
+    justify-content: center;
+}

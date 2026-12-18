@@ -26,7 +26,7 @@ function Login() {
         console.log(response);
     };
     return (
-        <div className='login-page'>     
+        <section className='login-section'>     
             <div className="login-container">
                 <h2>LOGIN</h2>
                 <div className="login-divider"></div>
@@ -36,7 +36,7 @@ function Login() {
                     <button type="submit" className='login-submit'>LOGIN</button>
                 </form>
             </div>
-        </div>
+        </section>
     );
 }
 export default Login;
