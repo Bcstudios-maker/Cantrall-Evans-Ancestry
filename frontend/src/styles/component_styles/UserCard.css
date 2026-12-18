@@ -1,38 +1,44 @@
+/* Admin User Cards styling */
 .user-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    justify-self: center;
-    border-radius: 20px;
-    width: 8em;
-    height: 8em;
+    text-align: center;
+    gap: 7px;
+    background-color: rgb(195, 147, 88);
+    border-radius: 10px;
     color: white;
-    background-color: rgb(54, 54, 54);
-    box-shadow: 0 0 15px 0 black;
-}
-#user-username {
-    color: white;
-    margin-bottom: 0.75vh;
-    font-weight: bold;
 }
 
-.user-card button {
-    margin-top: 1vh;
+.user-card::before {
+    position: absolute;
+    content: '';
+    z-index: -1;
+    inset: 1vw;
+    background-color: rgba(213, 152, 78, 0.8);
+    filter: blur(15px);
+    transition: inset 0.75s;
+}
+
+.user-card:hover::before {
+    inset: 0vw;
+}
+
+.delete-user {
+    width: 10vw;
+    height: 4vh;
+    border-radius: 10px;
     border: none;
-    border-width: 0px;
-    border-radius: 5px;
+    background-color: #085296;
     color: white;
-    background-color: rgb(109, 109, 109);
-    width: 100px;
-    height: 30px;
-    font-size: 18px;
-    font-weight: bolder;
-    transition: box-shadow 0.3s, background-color 0.3s;
+    font-size: 24px;
+    transition: background-color 0.5s ease-in-out;
 }
 
-.user-card button:hover {
+.delete-user:hover {
     cursor: pointer;
-    box-shadow: 0px 0px 10px 0px rgb(179, 179, 179);
-    background-color: gray;
+    background-color: #1476d3;
 }
+

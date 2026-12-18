@@ -43,7 +43,7 @@ function Admin() {
             <div className="admin-container">
                 <div className="admin-panel-container">
                     <h1>ADMINISTRATOR PANEL</h1>
-                    <div className='admin-divider'/>
+                    <div className='admin-divider' />
                     <div className="admin-add-user">
                         <h2>ADD USERS</h2>
                         <form className="add-form">
@@ -64,8 +64,10 @@ function Admin() {
 
                     <div className="admin-remove-user">
                         <h2 id="removeUsers">REMOVE USERS</h2>
-                        <div className="users-grid">
-                            {users.map((user) => (<UserCard user={user} key={user.user_id} />))}
+                        <div className="users-grid-container">
+                            <div className="users-grid">
+                                {users.map((user) => (<UserCard user={user} key={user.user_id} />))}
+                            </div>
                         </div>
                     </div>
                 </div>

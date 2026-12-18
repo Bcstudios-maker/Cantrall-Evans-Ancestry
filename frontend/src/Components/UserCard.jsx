@@ -16,7 +16,7 @@ function UserCard({user}) {
             <h2 id="user-username">{user.username}</h2>
             <p>User ID: {user.user_id}</p>
             <p>User Role: {user.role}</p>
-            <button onClick={handleDeleteUser}>DELETE</button>
+            <button onClick={handleDeleteUser} className='delete-user'>DELETE</button>
         </div>
     );
 }
