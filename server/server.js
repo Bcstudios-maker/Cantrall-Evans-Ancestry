@@ -375,7 +375,7 @@ app.get('/api/getUsers', async (req, res) => {
 app.get("/api/getAncestorDocuments/:ancestor_id", async (req, res) => {
     const { ancestor_id } = req.params;
     try {
-        const result = await pool.query(`SELECT * from ancestor_info WHERE ancestor_id = $1`, [ancestor_id]);
+        const result = await pool.query(`SELECT * from information WHERE ancestor_id = $1`, [ancestor_id]);
         res.status(200).json(result.rows);
     } catch (err) {
         res.status(500).json({ body: err.message });

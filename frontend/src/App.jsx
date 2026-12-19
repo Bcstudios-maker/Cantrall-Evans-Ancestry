@@ -9,6 +9,7 @@ import AdminRoute from './Routes/AdminRoute';
 import Trees from './pages/Trees';
 import Ancestor from './pages/Ancestor';
 import {Routes, Route} from 'react-router-dom';
+import Library from './pages/Library';
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
         <Route path='/Admin' element={<AdminRoute><Admin /></AdminRoute>}/>
         <Route path='/Ancestors/:ancestor_id' element={<Ancestor/>}/>
         <Route path='/Document/:info_id' element={<Document/>}/>
+        <Route path='/Library' element={<Library/>}/>
       </Routes>
     </main>
   );

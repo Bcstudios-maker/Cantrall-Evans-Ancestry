@@ -1,0 +1,22 @@
+/*
+Library Page Styling
+*/
+
+.library-container {
+    margin-top: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+    height: 90vh;
+
+}
+
+.library-container > h1 {
+    font-size: 48px;
+}
+
+.topics-container {
+    width: 90%;
+    height: 90%;
+}
