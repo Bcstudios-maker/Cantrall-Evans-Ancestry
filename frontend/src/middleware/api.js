@@ -197,3 +197,16 @@ export const addUser = async ({ username, password, role }) => {
     }
     return await response.json();
 }
+
+// Library API Calls
+
+export const getTopics = async ({ permission_level }) => {
+    const response = await fetch(`${SERVER_LINK}/api/getTopics/${permission_level}`, { method: 'GET', headers: { 'Content-Type': 'application/json' }, params: JSON.stringify({ permission_level }) });
+    
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error);
+    }
+
+    return await response.json();
+}

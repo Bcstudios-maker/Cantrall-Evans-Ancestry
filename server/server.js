@@ -456,6 +456,21 @@ app.delete('/api/deleteDocument/:info_id', async (req, res) => {
     }
 });
 
+/* 
+Library Queries
+*/
+
+app.get('/api/getTopics/:permission_level', async (req, res) => {
+
+    const { permission_level } = req.params;
+    try {
+        const result = await pool.query('SELECT topic_id, topic_name FROM topic WHERE permission_level = $1', [permission_level]);
+        res.status(200).json(result.rows);
+    } catch (err) {
+        res.status(500).json({error: 'Internal Server Error'});
+    }
+})
+
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`);
