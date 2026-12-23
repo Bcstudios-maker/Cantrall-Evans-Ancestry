@@ -8,7 +8,7 @@ import { useState } from 'react';
 import EditInfo from './Popups/EditInfo';
 function DocumentCard({ document, user }) {
 
-
+    console.log(user);
     const isAdmin = user?.role?.toLowerCase() === 'admin' ? true : false;
 
     const dateAdded = structureDate(document.date_added);
