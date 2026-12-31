@@ -202,7 +202,19 @@ export const addUser = async ({ username, password, role }) => {
 
 export const getTopics = async ({ permission_level }) => {
     const response = await fetch(`${SERVER_LINK}/api/getTopics/${permission_level}`, { method: 'GET', headers: { 'Content-Type': 'application/json' }, params: JSON.stringify({ permission_level }) });
-    
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error);
+        console.log(error);
+    }
+
+    return await response.json();
+}
+
+export const getTopicInformation = async ({ topic_id, permission_level }) => {
+    const response = await fetch(`${SERVER_LINK}/api/getTopicInformation`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic_id, permission_level }) })
+
     if (!response.ok) {
         const error = await response.json();
         throw new Error(error.error);

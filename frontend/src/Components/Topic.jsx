@@ -1,44 +1,53 @@
 import { useEffect, useState } from 'react';
 import DocumentCard from './DocumentCard';
 import '../styles/component_styles/Topic.css'
+import { getTopicInformation } from '../middleware/api';
 
 
-function Topic({topicData}) {
+function Topic({ topicData }) {
 
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
+    const [isClicked, setIsClicked] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const topicInfo = [
-        { info_id: 1, filepath: 'C:/ASD', filename: 'wowza1', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 2, filepath: 'C:/ABCD', filename: 'wowza2', ancestor_id: null, date_added: "2026-10-06 16:25:15.619934", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 3, filepath: 'C:/ASD', filename: 'wowza3', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 4, filepath: 'C:/ASD', filename: 'wowza4', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 5, filepath: 'C:/ABCD', filename: 'wowza5', ancestor_id: null, date_added: "2026-10-06 16:25:15.619934", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 6, filepath: 'C:/ASD', filename: 'wowza6', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 1, info_description: null, role_required: 'v' },
-        { info_id: 7, filepath: 'C:/ASD', filename: 'wowza7', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 2, info_description: null, role_required: 'v' },
-        { info_id: 8, filepath: 'C:/ABCD', filename: 'wowza8', ancestor_id: null, date_added: "2026-10-06 16:25:15.619934", image_path: null, topic_id: 2, info_description: null, role_required: 'v' },
-        { info_id: 9, filepath: 'C:/ASD', filename: 'wowza9', ancestor_id: null, date_added: "2026-10-06 16:26:15.791979", image_path: null, topic_id: 2, info_description: null, role_required: 'v' },
-
-    ];
-
     const PAGE_SIZE = 5;
-    const currentInfo = topicInfo.slice(index, index + PAGE_SIZE);
 
-    const SetCurrentInfo = () => {
-        setIndex((prev) => prev + PAGE_SIZE >= topicInfo.length ? 0 : prev + PAGE_SIZE);
-    }
+    const [topicInfo, setTopicInfo] = useState([]);
 
+    const [currentInfo, setCurrentInfo] = useState([]);
 
 
 
 
+    useEffect(() => {
 
+        const SetCurrentInfo = () => {
+            setIndex((prev) => prev + PAGE_SIZE >= topicInfo.length ? 0 : prev + PAGE_SIZE);
+            setCurrentInfo(topicInfo.slice(index, index + PAGE_SIZE));
+        }
+
+        const loadTopicInformation = async () => {
+            try {
+                const topicInformation = await getTopicInformation({ topic_id: topicData.topic_id, permission_level: 1 });
+                setTopicInfo(topicInformation);
+                SetCurrentInfo();
+                console.log(topicInfo);
+            } catch (e) {
+                setError(e);
+                console.log(e.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadTopicInformation();
+    }, [open, isClicked]);
     return (
         <div className="topic-container">
             <div className='topic-heading'>
-                <button className="open-topic" onClick={() => { setOpen(!open) }}>{open ? '^' : '˅'}</button>
+                <button className="open-topic" onClick={() => { setOpen(!open); }}>{open ? '^' : '˅'}</button>
                 <h1>{topicData.topic_name}</h1>
             </div>
             <div className='topic-content'>
@@ -49,13 +58,12 @@ function Topic({topicData}) {
                         </div>
                         {topicInfo.length > PAGE_SIZE &&
                             (
-                                <button className='show-more-topic-info' type='button' onClick={SetCurrentInfo}>
+                                <button className='show-more-topic-info' type='button' onClick={setIsClicked(!isClicked)}>
                                     SHOW MORE
                                 </button>
                             )
 
                         }
-
                     </>
                 )}
             </div>

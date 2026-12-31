@@ -13,6 +13,7 @@ function Library() {
     useEffect(() => {
         const loadTopics = async () => {
             try {
+                // Replace this with useContext for user permission_level;
                 const topicData = await getTopics({ permission_level: 1 });
                 setTopicDatagrams(topicData);
             } catch (err) {

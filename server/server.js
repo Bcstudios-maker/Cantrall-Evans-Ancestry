@@ -184,22 +184,22 @@ app.get("/api/GetAncestorBiography/:ancestor_id", async (req, res) => {
 app.post("/api/InsertAncestorBiography", async (req, res) => {
     const { ancestor_id, ancestor_bio } = req.body;
 
-    if(ancestor_id === null || ancestor_id === '' || ancestor_id.length === 0 || ancestor_id === undefined){
-        return res.status(400).json({error: 'No Ancestor ID Entered', field: 'ancestor_id'});
+    if (ancestor_id === null || ancestor_id === '' || ancestor_id.length === 0 || ancestor_id === undefined) {
+        return res.status(400).json({ error: 'No Ancestor ID Entered', field: 'ancestor_id' });
     }
 
-    if(ancestor_bio === null || ancestor_bio === '' || ancestor_bio.length === 0 || ancestor_bio === undefined){
-        return res.status(400).json({error: 'No Ancestor Biography Entered', field: 'ancestor_bio'});
+    if (ancestor_bio === null || ancestor_bio === '' || ancestor_bio.length === 0 || ancestor_bio === undefined) {
+        return res.status(400).json({ error: 'No Ancestor Biography Entered', field: 'ancestor_bio' });
     }
     try {
         const ancestorId = await pool.query('SELECT ancestor_id FROM ancestors WHERE ancestor_id = $1', [ancestor_id]);
 
-        if(ancestorId.rowCount === 0 || ancestorId.rows.length === 0){
-            return res.status(404).json({error: `No Ancestor with ID: ${ancestor_id} Found`, field: 'ancestor_id'});
+        if (ancestorId.rowCount === 0 || ancestorId.rows.length === 0) {
+            return res.status(404).json({ error: `No Ancestor with ID: ${ancestor_id} Found`, field: 'ancestor_id' });
         }
 
         const result = await pool.query(`INSERT INTO ancestor_biographies (ancestor_id, ancestor_bio) VALUES ($1, $2) ON CONFLICT (ancestor_id) DO UPDATE SET ancestor_bio = EXCLUDED.ancestor_bio RETURNING *`, [ancestor_id, ancestor_bio]);
-        
+
         return res.status(200).json({ message: 'Successfully Inserted Biography' });
     } catch (err) {
         return res.status(500).json({ error: 'Internal Server Error' });
@@ -463,17 +463,47 @@ Library Queries
 app.get('/api/getTopics/:permission_level', async (req, res) => {
 
     const { permission_level } = req.params;
+
+    if (permission_level === '' || permission_level === null || permission_level.length === 0) {
+        return res.status(400).json({ error: 'No Permission Level', field: 'permission_level' });
+    }
+
     try {
-        const result = await pool.query('SELECT topic_id, topic_name FROM topic WHERE permission_level = $1', [permission_level]);
+        const result = await pool.query('SELECT topic_id, topic_name FROM topic WHERE permission_level <= $1', [permission_level]);
+
         res.status(200).json(result.rows);
     } catch (err) {
-        res.status(500).json({error: 'Internal Server Error'});
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+})
+
+app.post('/api/getTopicInformation', async (req, res) => {
+
+    const { topic_id, permission_level } = req.body;
+
+    if (topic_id === '' || topic_id === null || topic_id.length === 0) {
+        return res.status(400).json({ error: 'No Topic ID', field: 'topic_id' });
+    }
+
+    try {
+        const result = await pool.query(`
+            SELECT *
+            FROM information AS i
+            WHERE i.topic_id = $1
+            AND permission_level <= $2
+            ORDER BY filename ASC
+        `, [topic_id, permission_level]);
+
+       res.status(200).json(result.rows);
+    } catch (err) {
+        console.log(err.message);
+        return res.status(500).json({ error: 'Internal Server Error' });
     }
 })
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Listening on port ${PORT}`);
-  });
+    app.listen(PORT, () => {
+        console.log(`Listening on port ${PORT}`);
+    });
 }
 module.exports = app;
